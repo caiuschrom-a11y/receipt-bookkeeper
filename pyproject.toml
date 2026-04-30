@@ -1,0 +1,18 @@
+[project]
+name = "receipt-bookkeeper"
+version = "0.1.0"
+description = "SMB receipt extraction. Customer emails receipts to a Gmail box; we OCR + parse via Claude vision; export to QuickBooks/Xero. $100-300/mo per client."
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.39.0", "click>=8.1.0", "pydantic>=2.9.0",
+    "google-api-python-client>=2.149.0", "google-auth>=2.35.0",
+    "google-auth-oauthlib>=1.2.0", "tenacity>=9.0.0", "pyyaml>=6.0.0",
+]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+bookkeeper = "src.cli:cli"
